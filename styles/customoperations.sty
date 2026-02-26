@@ -1,0 +1,16 @@
+
+% customoperations.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{styles/customoperations}[2026/02/06 To represent my custom custom operations package]
+\RequirePackage{amsmath} % para usar \overset
+%% PARA ESTABLECER EL SIGNO DE LA MULTIPLICACIÓN.
+%% Por defecto usa \cdot; también puedes elegir \times
+\newcommand{\multipliedBy}{\ensuremath{\mathbin{\cdot}}}
+%%
+% \newcommand{\multipleOfXXX}[1]{\overset{\scriptscriptstyle\bullet}{#1}}
+
+% Requiere \RequirePackage{amsmath} en el preámbulo de tu .sty
+\newcommand{\multipleOf}[1]{\overset{\circ}{#1}}
+
+\newcommand{\mcd}{\textbf{\small{MCD}}}
+\newcommand{\mcm}{\textbf{\small{MCM}}}

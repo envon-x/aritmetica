@@ -1,0 +1,43 @@
+% customnumbers.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{styles/customnumbers}[2026/02/06 My custom numbers package]
+
+% Paquetes requeridos
+\RequirePackage{bm}
+\RequirePackage{tikz}
+\RequirePackage{lmodern}
+\RequirePackage{tcolorbox}
+\RequirePackage{amsmath, amssymb}
+\RequirePackage{varwidth} % 
+\RequirePackage{xparse} % Para usar \NewDocumentCommand
+
+%% Para especificar específicamente un dígito
+\newcommand{\aDigit}{a}
+
+
+%% LETRA QUE SE USA PARA REPRESENTAR EL ÚLTIMO TÉRMINO 
+\newcommand{\lastTerm}{$n$}
+
+
+%% LETRA QUE SE USA PARA REPRESENTAR CUALQUIER TÉRMINO 
+%% Note que no se está usando ningún entorno matemático
+\newcommand{\anyTerm}{k}
+
+%% PARA REPRESENTAR A CUALQUIER NÚMERO
+%% How to invoke: \anyNumber[color]{}
+%% Default color: black
+\newcommand{\anyNumberss}[1][magenta]{
+    \textcolor{#1}{\overline{\aDigit{}_{\anyTerm{}}\aDigit{}_{{\anyTerm{}}-1}\dots \aDigit{}_1a_0}}%
+}
+
+
+% Sintaxis: \anyNumber[color][índice inicial]
+% #1 (Opcional) = Color, por defecto 'magenta'
+% #2 (Opcional) = Índice final/unidades, por defecto '0'
+\NewDocumentCommand{\anyNumber}{O{magenta} O{0}}{%
+    \ensuremath{%
+        \textcolor{#1}{%
+            \overline{a_{\anyTerm} a_{\anyTerm-1} \dots a_{\the\numexpr#2+1\relax} a_{#2}}%
+        }%
+    }%
+}

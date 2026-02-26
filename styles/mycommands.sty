@@ -1,0 +1,53 @@
+% mycommands.sty
+% source: https://www.underleaf.ai/learn/latex/style-files
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{styles/mycommands}[2026/02/06 My custom commands]
+
+% Load any packages your commands depend on
+\RequirePackage{amsmath}
+\RequirePackage{amssymb}
+\RequirePackage{bm}
+\RequirePackage{tikz,lipsum,lmodern}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{skins, breakable} 
+
+
+    % --- Custom commands ---
+    \newcommand{\numberRepr}{\ensuremath{N}}
+
+    % Probability and expectation
+    \newcommand{\E}{\mathbb{E}}
+    \newcommand{\Prob}{\mathbb{P}}
+    \newcommand{\Var}{\operatorname{Var}}
+
+    % Vector and matrix notation
+    \newcommand{\vv}[1]{\bm{#1}}            % bold vector
+    \newcommand{\mat}[1]{\bm{#1}}           % bold matrix
+    \newcommand{\tr}{\operatorname{tr}}      % trace
+
+    % Sets
+    \newcommand{\R}{\mathbb{R}}
+    \newcommand{\N}{\mathbb{N}}
+    \newcommand{\Z}{\mathbb{Z}}
+
+    % Norms and inner products
+    \newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+    \newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+    \newcommand{\inner}[2]{\left\langle #1, #2 \right\rangle}
+
+
+    %% Caja para ejemplos
+    \newcounter{example}[section]
+    \renewcommand{\theexample}{\thesection.\arabic{example}}
+
+    \newenvironment{example}[1][]{%
+        \refstepcounter{example}%
+        \begin{tcolorbox}[
+            estiloEjemplos,
+            title={Ejemplo~\theexample\if\relax\detokenize{#1}\relax\else: #1\fi}
+        ]
+    }{%
+        \end{tcolorbox}
+    }
+    
+\endinput

@@ -1,0 +1,1533 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{stackengine}
+\usepackage{caption}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage[table]{xcolor}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\usepackage{pifont}
+\usepackage{newunicodechar}
+\usepackage{accents}
+\usepackage{styles/mycommands}  % loads mycommands.sty
+\usepackage{styles/divisibility}
+\usepackage{styles/customnumbers}
+\usepackage{styles/customoperations}
+\usepackage{pascaltriangle}
+\captionsetup{justification=raggedright, singlelinecheck=false}
+\newunicodechar{✓}{\ding{51}}
+\newunicodechar{✗}{\ding{55}}
+
+
+\geometry{margin=2.5cm}
+
+% Definición para centrar el contenido en columnas X
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definición}[section]
+\newtheorem{theorem}{Teorema}[section]
+\newtheorem{proposition}{Proposición}[section]
+\newtheorem{corollary}{Corolario}[theorem]
+
+% Cambia la numeración de subsecciones a números romanos
+\renewcommand{\thesubsection}{\Roman{subsubsection}}
+
+% Cambia la numeración de subsubsecciones a letras romanas
+\renewcommand{\thesubsubsection}{\Alph{subsubsection}}
+
+\title{\textbf{Divisibilidad en Aritmética}\\
+\large Conceptos y Fórmulas Fundamentales}
+\author{}
+\date{}
+\parindent=0pt  % all paragraphs are without indentation
+\begin{document}
+
+\maketitle
+
+\section{DEFINICIONES BÁSICAS}
+
+\begin{definition}[Divisibilidad]
+Sean $a, b \in \mathbb{Z}$ con $b \neq 0$. Decimos que $b$ divide a $a$, y lo denotamos $b \mid a$, si existe un entero $k$ tal que:
+\[
+a = b \multipliedBy k
+\]
+En este caso, $b$ es un \textbf{divisor} de $a$; también se puede decir, $a$ es un \textbf{múltiplo} de $b$.
+\end{definition}
+
+\begin{tcolorbox}[colback=blue!5!white,colframe=blue!75!black,title=Notación]
+\begin{itemize}
+    \item $b \mid a$ significa "$b$ divide a $a$"
+    \item $b \nmid a$ significa "$b$ no divide a $a$"
+\end{itemize}
+\end{tcolorbox}
+
+
+\begin{definition}[Multiplicidad]
+Sean $a, b \in \mathbb{Z}$ con $b \neq 0$. Decimos que $b$ es múltiplo de $a$, y lo denotamos $a = \overset{\circ}{b} $, si existe un entero $k$ tal que:
+\[
+    a = b \multipliedBy k
+\]
+
+Es decir:
+
+\[
+    a = b \multipliedBy k = \overset{\circ}{b} = \accentset{\circ}{\overline{b}}
+\]
+En este caso, decimos que $a$ es un \textbf{múltiplo} de $b$, o simplemente $a$ es \textbf{divisible} por $b$. Otras formas de nombre son: $b$ es un factor de $a$, o bien $b$ es un submúltiplo de $a$.
+\end{definition}
+
+
+\begin{tcolorbox}[colback=blue!5!white,colframe=blue!75!black,title=Notas]
+\begin{itemize}
+    \item El $0$ es múltiplo de todo entero $\neq 0$; es decir: $ 0 = 0 \multipliedBy 2 = 0 \multipliedBy 3 = 0 \multipliedBy 5$ 
+    \item Un número entero negativo puede ser múltiplo de un número entero positivo; es decir: $-5 = -1 \multipliedBy 5 = \overset{\circ}{5}$
+    \item $\overset{\circ}{5} = 5 k = 5 \multipliedBy 1 = 5 \multipliedBy 2 = 5 \multipliedBy 3 = \dots$
+\end{itemize}
+\end{tcolorbox}
+
+\section{PRINCIPIOS DE LA DIVISIBILIDAD}
+\begin{enumerate}[label=(\roman*)]
+    \item $\overset{\circ}{b} + \overset{\circ}{b} + \overset{\circ}{b} = \overset{\circ}{b}$, para todo $b \neq 0$
+    \item $\overset{\circ}{b} - \overset{\circ}{b} = \overset{\circ}{b}$
+    \item $\overset{\circ}{b} \multipliedBy \overset{\circ}{b} \multipliedBy \overset{\circ}{b} = \overset{\circ}{b}$
+    \item $ k \multipliedBy \overset{\circ}{b} = \overset{\circ}{b}$
+    \item $ { \bigl( \overset{\circ}{b}} \bigr) ^ {\!^ n} = \underbrace{\overset{\circ}{b}   \multipliedBy \overset{\circ}{b} \multipliedBy \overset{\circ}{b} \dots \overset{\circ}{b}}_{n \text{ veces}} = \overset{\circ}{b} $
+\end{enumerate}
+
+
+\section{PROPIEDADES DE LA DIVISIBILIDAD}
+
+\begin{theorem}[Propiedades Fundamentales]
+Sean $a, b, c \in \mathbb{Z}$. Se cumple:
+\begin{enumerate}[label=(\roman*)]
+    \item \textbf{Reflexiva:} $a \mid a$ para todo $a \neq 0$
+    \item \textbf{Transitiva:} Si $a \mid b$ y $b \mid c$, entonces $a \mid c$
+    \item \textbf{Antisimétrica:} Si $a \mid b$ y $b \mid a$, entonces $a = \pm b$
+    \item Si $a \mid b$ y $a \mid c$, entonces $a \mid (b \pm c)$
+    \item Si $a \mid b$, entonces $a \mid bc$ para cualquier $c \in \mathbb{Z}$
+    \item Si $a \mid b$ y $c \mid d$, entonces $ac \mid bd$
+\end{enumerate}
+\end{theorem}
+
+\begin{proposition}[Combinación Lineal]
+Si $d \mid a$ y $d \mid b$, entonces para cualesquiera $M, n \in \mathbb{Z}$:
+\[
+d \mid (ma + nb)
+\]
+\end{proposition}
+
+\section{DIVISIÓN EUCLIDIANA}
+
+\begin{theorem}[Algoritmo de la División]
+Dados $a, b \in \mathbb{Z}$ con $b > 0$, existen únicos $q, r \in \mathbb{Z}$ tales que:
+\[
+a = bq + r \quad \text{con} \quad 0 \leq r < b
+\]
+donde $q$ es el \textbf{cociente} y $r$ es el \textbf{residuo} o \textbf{resto}.
+\end{theorem}
+
+\begin{tcolorbox}[colback=green!5!white,colframe=green!75!black,title=Fórmula del Residuo]
+\[
+r = a - b \multipliedBy \left\lfloor \frac{a}{b} \right\rfloor
+\]
+donde $\lfloor x \rfloor$ denota la parte entera de $x$.
+\end{tcolorbox}
+
+\section{DIVISIBILIDAD Y EL BINOMIO DE NEWTON}
+De los \textit{productos notables} (álgebra) y con la ayuda del triángulo de Pascal (nos ayuda a establecer los coeficientes de las expresiones desarrolladas del binomio) tenemos:
+
+\begin{flushleft}
+
+    \setlength{\arrayrulewidth}{0.5mm} % Grosor de las líneas
+    % \setlength{\tabcolsep}{12pt}      % Espaciado entre columnas
+    \renewcommand{\arraystretch}{1.8} % Altura de las filas
+
+    \rowcolors{2}{white}{gray!30} % Intercala blanco y gris a partir de la fila 2
+    \begin{tabular}{l | l l l l}
+        \rowcolor{purple!30} % Color especial para la cabecera
+        \textbf{$\anyTerm$} & \textbf{Pascal} & \textbf{Desarrollo Binomial $(b+a)^{\anyTerm}$} & \textbf{Divisible} & \textbf{Simplificado} \\ \hline
+        0 & 1 & $(b + a)^0 = 1$ & $ 0 \multipliedBy{} \multipleOf{b} + 1$ & $ \multipleOf{b} + 1$ \\
+        1 & 1 \quad 1 & $(b + a)^1 = 1b + 1a$ & $ \multipleOf{b} + a$ & $ \multipleOf{b} + a$ \\
+        2 & 1 \quad 2 \quad 1 & $(b + a)^2 = 1b^2 + 2ba + 1a^2$ & $ \multipleOf{b} +\multipleOf{b} + a^2$ & $ \multipleOf{b} + a^2$ \\
+        3 & 1 \quad 3 \quad 3 \quad 1 & $(b + a)^3 = 1b^3 + 3b^2a + 3ba^2 + 1a^3$ & $\multipleOf{b}  + \multipleOf{b} +\multipleOf{b} + a^3$ & $ \multipleOf{b} + a^3$ \\ \hline
+    \end{tabular}
+    \captionof{table}{Desarrollo binomial  y su relación con la divisibilidad respecto a $b$}
+    \label{tbl:pascal_develop}
+\end{flushleft}
+Tal como se puede observar en el cuadro \ref{tbl:pascal_develop}; en resumen, se puede escribir como:
+
+\begin{formulaNumbered}{Binomio de Newton para múltiplos}
+    (b + a)^{\anyTerm} = \multipleOf{b} + a^{\anyTerm} 
+\end{formulaNumbered}
+
+\section{RESTOS O RESIDUOS POTENCIALES}
+Se llama restos potenciales al conjunto de posibles residuos que se pueden obtener a partir de $a$ respecto al módulo $b$, de las \textit{potencias sucesivas} mayor o iguales que $0$.\\\\
+
+
+Ejemplo: Calcular los restos potenciales de $3$ respecto al módulo $5$.
+    \begin{align*}
+    3^0 &= 1 = 0 \multipliedBy 5 + 1 = \overset{\circ}{5} + 1 \quad &(\text{Recuerde: el residuo '$1$', tiene que ser menor que el módulo '$5$'}) \\
+    3^1 &= 3 = 0 \multipliedBy 5 + 3 = \overset{\circ}{5} + 3\\
+    3^2 &= 9 = 1 \multipliedBy 5 + 4 = \overset{\circ}{5} + 4\\
+    3^3 &= 27 = 5 \multipliedBy 5 + 2 = \overset{\circ}{5} + 2 \\
+    3^4 &= 81 = 0 \multipliedBy 5 + 1 = \overset{\circ}{5} + 1 \quad &( \text{A partir de aquí vuelve a obtenerse el mismo residuo  como en: $3^0$}) \\
+    \vdots \\
+    \end{align*}
+Entonces, decimos que los restos potenciales son $\{1,3,5,2\}$, y la cantidad de tales restos se llama \textit{gaussiano}, cuyo valor para este ejemplo es: $\text{g}= 4$.
+
+
+
+
+\section{CRITERIOS DE DIVISIBILIDAD}
+
+     \divisibleBy{Divisibilidad por 2}{
+        Un número $N = \anyNumber$ es divisible por 2, si su última cifra es par (0, 2, 4, 6, 8).\\
+        
+        \hrule\vspace{3mm}
+
+        \textbf{Ejemplo:} $12\underline{8}$ es divisible por 2, porque termina en un número par, 8; por tanto, el número $128$ se puede expresar como, $ 128 = \overset{\circ}{2}$; también como, $2 \mid 128$.\\
+
+        \textit{Nota}: $128$ puede ser representado como, ${\overline{\aDigit{}_2 \aDigit{}_1a_0}}$
+    }
+
+    \divisibleBy{Divisibilidad por 3}{
+        Un número $N = \anyNumber{}$ es divisible por 3, si la suma de sus cifras es divisible por 3; es decir, la suma: $ \aDigit{}_k + \aDigit{}_{k-1} + \cdots + \aDigit{}_1 + \aDigit{}_0 $, también debe ser divisible entre 3.\\
+        
+        Matemáticamente se expresa como:
+
+        \[
+            N = \anyNumber \Rightarrow 3 \mid N \iff 3 \mid (a_k + a_{k-1} + \cdots + a_1 + a_0)
+        \]
+
+        \hrule\vspace{3mm}
+        
+        \textbf{Ejemplo:} Para $456 \Rightarrow 4+5+6 = 15$. Como $3 \mid 15$, entonces $3 \mid 456$.
+    }
+    
+    \divisibleBy{Divisibilidad por 4}{
+        Un número $N = \anyNumber{}$ es divisible por 4, si sus dos últimas cifras forman un número divisible por 4
+        \[
+        n = \overline{\ldots a_1a_0} \Rightarrow 4 \mid n \iff 4 \mid \overline{a_1a_0}
+        \]
+    
+        \hrule\vspace{3mm}
+
+        \textbf{Ejemplo:} $15\underline{28}$ es divisible por 4 porque $28 \multipliedBy 1 = 4 \multipliedBy 7$.
+    }
+    
+    \divisibleBy{Divisibilidad por 5}{
+        Un número $N = \anyNumber{}$ es divisible por por 5 si su última cifra es 0 o 5.\\
+        
+        \hrule\vspace{3mm}
+
+        \textbf{Ejemplo:} $130$ y $135$ son divisibles por 5, pero $138$ no lo es.
+    }
+    
+    \divisibleBy{Divisibilidad por 6}{
+        Un número $N = \anyNumber{}$ es divisible por 6 si es divisible por 2 y por 3 simultáneamente.\\
+ 
+        \hrule\vspace{3mm}
+
+        \textbf{Ejemplo:} $162$ es par (divisible por 2) y $1+6+2=9$ (divisible por 3); por lo tanto, también es divisible por $162 =  \multipleOf(6)$.
+    }
+
+    \divisibleBy{Divisibilidad por 7}{
+        Un número $N = \anyNumber{} $ es divisible por 7, si al separar la última cifra ($\aDigit{}$), duplicarla y restarla del número formado por las cifras restantes, el resultado es divisible por 7.\\
+
+        Pasos:
+        \begin{enumerate}
+            \item Identificar el número $\anyNumber{}$ dado
+            \item Separar la última cifra (la cifra de las unidades), $a_0$
+            \item Duplicar la cifra separada: $2 \multipliedBy \aDigit{}_0$
+            \item Formar el número $M = \anyNumber[purple][1]{}$ (sin la  cifra separada o la cifra de las unidades)
+            \item Calcular: $R = M - (2 \multipliedBy \aDigit_0)$
+            \item Ahora dividir $R$ entre $7$ ($R \div 7$); si el cociente de la división es un número entero, entonces $N$ también es divisible entre $7$.
+            \item Es decir, $R = \multipleOf{7} $, entonces $N = \multipleOf{7} $
+        \end{enumerate}
+
+        \hrule\vspace{3mm}
+        
+    \textbf{Ejemplo: ¿Es 497 divisible por 7?} \\
+        Ahora procedemos con los pasos fijados previamente:
+        \begin{enumerate}
+            \item $N = 497$ el número dado.
+            \item Separar la última cifra: $a_0 = 7$.
+            \item Duplicar la cifra separada: $2 \multipliedBy 7 = 14$.
+            \item Formar el número restante después de la separación: $M = 49$.
+            \item Calcular: $R = 49 - 14 = 35$
+            \item $35$ es divisible por $7$? Si, porque $35 = 7 \multipliedBy 5$
+            \item Como $35 = \multipleOf{7}$; entonces, $497 = \multipleOf{7}$, porque $497 = 7 \multipliedBy 71$.\\
+        \end{enumerate}
+
+        \textcolor{black!70}{\textit{Nota:} Recuerde que la multiplicidad o divisibilidad también se puede escribir como, $7 \mid 35$ (se lee como, $7$ divide a $35$), entonces $7 \mid 497$ ($7$ divide a $497$).}
+    }
+
+    \divisibleBy{Divisibilidad por 8}{
+        Un número $N = \anyNumber $ es divisible por 8 si sus tres últimas cifras forman un número divisible por 8.\\
+
+        \hrule\vspace{3mm}
+        
+        \textbf{Ejemplo: ¿Son 128, 2128, 43128 son divisibles por 8?} \\
+
+        ${128}$ es divisible por 8, porque $128 \div 8 = 16$; por tanto, se puede escribir como: $128 = \overset{\circ}{8}$\\
+        
+        $2\underline{128}$ es divisible por 8, porque $128 \div 8 = 266$; por tanto, $2128 = \overset{\circ}{8}$.\\
+
+        $43\underline{128}$ es divisible por 8, porque $128 \div 8 = 391$; entonces: $43128 = \overset{\circ}{8}$.\\
+
+        \textit{Nota:} Es divisible por 4 si las dos últimas cifras del número $\anyNumber$; es decir, ($\overline{\aDigit_1 \aDigit_0}$) también sea divisible entre $4$.
+    }    
+    
+    \divisibleBy{Divisibilidad por 9}{
+        Un número es divisible por 9 si la suma de sus cifras es divisible por 9
+        \[
+        9 \mid n \iff 9 \mid (a_k + a_{k-1} + \cdots + a_1 + a_0)
+        \]
+
+        \hrule\vspace{3mm}
+
+        \textbf{Ejemplo:} $1809 \Rightarrow 1+8+0+9 = 18$. Como $9 \mid 18$, entonces $9 \mid 1809$.
+    }
+    
+    
+    \divisibleBy{Divisibilidad por 10} {
+        Un número $\anyNumber$, es divisible por 10 si su última cifra es 0; es decir, $\aDigit{}_0 = 0$.\\
+
+        \hrule\vspace{3mm} % Una línea separadora opcional
+        \textbf{Ejemplo: ¿Los números $10,150, 1230,$ divisible por 10?} \\
+        Si, porque todos los números terminan en $0$ ($\aDigit{}_0 = 0$); $10 = 1 \multipliedBy 10 $
+
+    }
+    
+\divisibleBy{Divisibilidad por 11}{
+    Un número $N = \anyNumber{}$ es divisible por 11, si se opera de forma alternada con los signos ($+, - +, -, \dots$) de sus cifras, empezando desde las unidades, decenas, centenas y asi sucesivamente; es decir,
+    \[
+        N = \multipleOf{11} \iff  + \aDigit{}_0 - \aDigit{}_1 + \aDigit{}_2 - \aDigit{}_3 + \cdots  = \multipleOf{11}
+    \]
+
+    \hrule\vspace{3mm} % Una línea separadora opcional
+
+    \textbf{Ejemplo: ¿Es $2596$ divisible por 11?} \\
+    Aplicamos la suma alternada empezando por la cifra de las unidades ($a_0$), luego las decenas, centenas y así sucesivamente:
+    \[
+    +6 -9 +5 -2 = 0
+    \]
+    Como $0$ es múltiplo de $11$ ($0 = 11 \multipliedBy 0 = \overset{\circ}{11}$), concluimos que $2596$ es divisible por 11 ($2596 = 11 \multipliedBy 236$; finalmente se escribe como, $2596 = \multipleOf{11}$).
+}
+\divisibleBy{Divisibilidad por 13}{
+    Un número $\anyNumber{}$, es divisible por 13 si se multiplica los números $ \left( \color{black} +1,-3,-4, \textcolor{blue}{-1, +3, +4,} \mathbin {\textcolor{green}{+1, -3, -4,}}  \textcolor{black}{\dots} \right)$ a cada uno de los componentes del número $\left( \aDigit{}_0 \text{, } \aDigit{}_1 \text{, } \aDigit{}_2 \text{, } \dots, \aDigit{}_{\anyTerm -1}, \aDigit{}_{\anyTerm} \right)$ empezando desde las unidades, luego las decenas y asi sucesivamente; es decir,
+
+    \[
+        (1 \multipliedBy \aDigit{}_0) + (-3 \multipliedBy \aDigit{}_1) + (-4 \multipliedBy \aDigit{}_2) + (-1 \multipliedBy \aDigit{}_3) + (3 \multipliedBy \aDigit{}_4) + (4 \multipliedBy \aDigit{}_5) + \dots = \dot{13}
+    \]
+
+    \hrule\vspace{3mm} % Una línea separadora opcional
+
+    \textbf{Ejemplo: ¿Es 143 divisible por 13?}
+        \[
+        (1 \multipliedBy 3) + (-3 \multipliedBy 4) + (-4 \multipliedBy 1) = 3 - 12 - 4 = -13
+        \]
+        Como $-13$ es múltiplo de 13; es decir ($-13 = -1 \multipliedBy 13$); entonces, $143$ también es divisible por 13; es decir, $143 = \multipleOf{13}$.
+
+}
+
+
+\input{chapters/divisibility/prime_numbers.tex}
+
+\input{chapters/divisibility/mcd_mcm.tex}
+
+\section{CONGRUENCIAS}
+
+\begin{definition}[Congruencia]
+Sean $a, b, M \in \mathbb{Z}$ con $M > 0$. Decimos que $a$ es \textbf{congruente} con $b$ módulo $M$, y escribimos:
+\[
+a \equiv b \pmod{M}
+\]
+si $M \mid (a - b)$, es decir, si $a$ y $b$ dejan el mismo residuo al dividirse por $M$.
+\end{definition}
+
+\subsection{Propiedades de Congruencias}
+
+\begin{proposition}
+Si $a \equiv b \pmod{M}$ y $c \equiv d \pmod{M}$, entonces:
+\begin{enumerate}
+    \item $a + c \equiv b + d \pmod{M}$
+    \item $a - c \equiv b - d \pmod{M}$
+    \item $ac \equiv bd \pmod{M}$
+    \item $a^n \equiv b^n \pmod{M}$ para todo $n \in \mathbb{N}$
+\end{enumerate}
+\end{proposition}
+
+\section{FÓRMULAS ÚTILES PARA PROBLEMAS}
+
+\subsection{Problemas de Divisibilidad}
+
+\begin{tcolorbox}[colback=red!5!white,colframe=red!75!black,title=Fórmulas Importantes]
+\begin{enumerate}
+    \item \textbf{Números consecutivos divisibles:}
+    \[
+    n(n+1)(n+2) \equiv 0 \pmod{6}
+    \]
+    
+    \item \textbf{Cantidad de múltiplos de $k$ entre 1 y $n$:}
+    \[
+    \left\lfloor \frac{n}{k} \right\rfloor
+    \]
+    
+    \item \textbf{Cantidad de múltiplos de $k$ entre $a$ y $b$:}
+    \[
+    \left\lfloor \frac{b}{k} \right\rfloor - \left\lfloor \frac{a-1}{k} \right\rfloor
+    \]
+    
+    \item \textbf{Cantidad de números coprimos con $n$ entre 1 y $n$:}
+    \[
+    \phi(n) = n\left(1-\frac{1}{p_1}\right)\left(1-\frac{1}{p_2}\right)\cdots\left(1-\frac{1}{p_k}\right)
+    \]
+    donde $p_1, p_2, \ldots, p_k$ son los factores primos distintos de $n$.
+\end{enumerate}
+\end{tcolorbox}
+
+\subsection{Problemas de MCD y MCM}
+
+\begin{itemize}
+    \item \textbf{MCD de tres números:}
+    \[
+    \text{MCD}(a, b, c) = \text{MCD}(\text{MCD}(a, b), c)
+    \]
+    
+    \item \textbf{MCM de tres números:}
+    \[
+    \text{MCM}(a, b, c) = \text{MCM}(\text{MCM}(a, b), c)
+    \]
+    
+    \item \textbf{Relación para tres números:}
+    \[
+    \text{MCD}(a,b,c) \multipliedBy \text{MCM}(a,b,c) \neq a \multipliedBy b \multipliedBy c
+    \]
+\end{itemize}
+
+\section{ESTRATEGIAS PARA RESOLVER PROBLEMAS}
+
+\begin{enumerate}
+    \item \textbf{Identificar el tipo de problema:} Determinar si se trata de MCD, MCM, divisibilidad, o congruencias.
+    
+    \item \textbf{Factorización prima:} Descomponer los números en factores primos cuando sea necesario.
+    
+    \item \textbf{Aplicar criterios:} Usar los criterios de divisibilidad para verificar rápidamente.
+    
+    \item \textbf{Algoritmo de Euclides:} Para calcular MCD de números grandes.
+    
+    \item \textbf{Usar fórmulas:} Aplicar $\text{MCM}(a,b) = \frac{ab}{\text{MCD}(a,b)}$ cuando sea conveniente.
+    
+    \item \textbf{Congruencias:} Simplificar problemas usando aritmética modular.
+\end{enumerate}
+
+
+
+\newpage
+
+
+
+
+
+
+\section*{EJERCICIOS DE DIVISIBILIDAD}
+
+\begin{enumerate}
+
+\item \textbf{Calcule el resto de dividir $16^{243}$ entre 25.}
+\textbf{Solución:}
+
+Para resolver este problema usaremos el \textbf{Teorema de Euler}.
+
+\begin{tcolorbox}[colback=blue!5!white,colframe=blue!75!black,title=Teorema de Euler]
+Si $\text{MCD}(a, n) = 1$, entonces:
+\[
+a^{\phi(n)} \equiv 1 \pmod{n}
+\]
+donde $\phi(n)$ es la función phi de Euler (cantidad de números menores que $n$ coprimos con $n$).
+\end{tcolorbox}
+
+\textbf{Paso 1:} Verificar que $\text{MCD}(16, 25) = 1$
+
+Como $16 = 2^4$ y $25 = 5^2$, no tienen factores primos en común.
+\[
+\text{MCD}(16, 25) = 1 \quad \checkmark
+\]
+
+\textbf{Paso 2:} Calcular $\phi(25)$
+
+\begin{tcolorbox}[colback=yellow!5!white,colframe=orange!75!black,title=Fórmula de $\phi$ para potencias de primos]
+Si $N = p^k$ donde $p$ es primo, entonces:
+\[
+\phi(p^k) = p^k - p^{k-1} = p^{k-1}(p - 1)
+\]
+\end{tcolorbox}
+
+Para $N = 25 = 5^2$:
+\[
+\phi(25) = \phi(5^2) = 5^2 - 5^1 = 25 - 5 = 20
+\]
+
+\textbf{Paso 3:} Aplicar el Teorema de Euler
+
+Como $\text{MCD}(16, 25) = 1$ y $\phi(25) = 20$:
+\[
+16^{20} \equiv 1 \pmod{25}
+\]
+
+\textbf{Paso 4:} Expresar el exponente en términos de $\phi(25)$
+
+Dividimos $243$ entre $20$:
+\[
+243 = 20 \multipliedBy 12 + 3
+\]
+
+Por lo tanto:
+\begin{align*}
+16^{243} &= 16^{20 \multipliedBy 12 + 3} \\
+&= (16^{20})^{12} \multipliedBy 16^3 \\
+&\equiv 1^{12} \multipliedBy 16^3 \pmod{25} \\
+&\equiv 16^3 \pmod{25}
+\end{align*}
+
+\textbf{Paso 5:} Calcular $16^3 \bmod 25$
+
+\begin{align*}
+16^2 &= 256 = 10 \multipliedBy 25 + 6 \equiv 6 \pmod{25} \\
+16^3 &= 16 \multipliedBy 16^2 \equiv 16 \multipliedBy 6 = 96 \pmod{25} \\
+96 &= 3 \multipliedBy 25 + 21 \equiv 21 \pmod{25}
+\end{align*}
+
+\textbf{Verificación alternativa:}
+\[
+16^3 = 4096 = 163 \multipliedBy 25 + 21 \equiv 21 \pmod{25}
+\]
+
+\begin{tcolorbox}[colback=green!5!white,colframe=green!75!black,title=Respuesta Final]
+\[
+\boxed{16^{243} \equiv 21 \pmod{25}}
+\]
+El resto de dividir $16^{243}$ entre 25 es \textbf{21}.
+\end{tcolorbox}
+
+
+\vspace{0.5cm}
+
+\textbf{Método alternativo usando propiedades de congruencias:}
+
+Podemos simplificar $16$ módulo $25$ antes de elevar:
+\[
+16 \equiv 16 \pmod{25}
+\]
+
+Calculamos potencias sucesivas:
+\begin{align*}
+16^1 &\equiv 16 \pmod{25} \\
+16^2 &\equiv 256 \equiv 6 \pmod{25} \\
+16^3 &\equiv 16 \multipliedBy 6 = 96 \equiv 21 \pmod{25} \\
+16^4 &\equiv 16 \multipliedBy 21 = 336 \equiv 11 \pmod{25} \\
+16^5 &\equiv 16 \multipliedBy 11 = 176 \equiv 1 \pmod{25}
+\end{align*}
+
+¡Interesante! Encontramos que $16^5 \equiv 1 \pmod{25}$, que es un divisor de $\phi(25) = 20$.
+
+Entonces:
+\[
+243 = 5 \multipliedBy 48 + 3
+\]
+
+\[
+16^{243} = (16^5)^{48} \multipliedBy 16^3 \equiv 1^{48} \multipliedBy 21 \equiv 21 \pmod{25}
+\]
+
+\begin{tcolorbox}[colback=purple!5!white,colframe=purple!75!black,title=Nota sobre el Orden]
+El \textbf{orden} de $16$ módulo $25$ es $5$, que es el menor entero positivo $k$ tal que $16^k \equiv 1 \pmod{25}$. Este orden siempre divide a $\phi(25) = 20$, como verificamos: $20 = 5 \multipliedBy 4$.
+\end{tcolorbox}
+
+% Ejercicio 01
+\item \textbf{Considerando los 180 primeros enteros positivos, determine:}
+\begin{itemize}
+    \item[I.] ¿Cuántos son múltiplos de 6?
+    \item[II.] ¿Cuántos no son múltiplos de 20?
+    \item[] Dé como respuesta la suma de cifras de ambos resultados.
+\end{itemize}
+
+\textbf{Solución:}
+
+\textit{Parte I:} Múltiplos de 6 del 1 al 180:
+\[
+\left\lfloor \frac{180}{6} \right\rfloor = 30 \text{ múltiplos de 6}
+\]
+Suma de cifras de 30: $3 + 0 = 3$
+
+\textit{Parte II:} No múltiplos de 20 del 1 al 180:
+\[
+\text{Múltiplos de 20} = \left\lfloor \frac{180}{20} \right\rfloor = 9
+\]
+\[
+\text{No múltiplos de 20} = 180 - 9 = 171
+\]
+Suma de cifras de 171: $1 + 7 + 1 = 9$
+
+\textit{Respuesta final:} $3 + 9 = 12$
+
+\begin{tcolorbox}[colback=green!5!white,colframe=green!75!black]
+\textbf{Respuesta: 12}
+\end{tcolorbox}
+
+% Ejercicio 02
+\item \textbf{Considerando desde 1 hasta 1800:}
+\begin{itemize}
+    \item[a)] ¿Cuántos números son $\overset{\circ}{20}$?
+    \item[b)] ¿Cuántos números no son $\overset{\circ}{50}$?
+    \item[] Dé como respuesta la suma de ambos resultados.
+\end{itemize}
+
+\textbf{Solución:}
+
+\textit{Parte a:} Múltiplos de 20 del 1 al 1800:
+\[
+\left\lfloor \frac{1800}{20} \right\rfloor = 90
+\]
+
+\textit{Parte b:} No múltiplos de 50 del 1 al 1800:
+\[
+\text{Múltiplos de 50} = \left\lfloor \frac{1800}{50} \right\rfloor = 36
+\]
+\[
+\text{No múltiplos de 50} = 1800 - 36 = 1764
+\]
+
+\textit{Suma:} $90 + 1764 = 1854$
+
+\begin{tcolorbox}[colback=green!5!white,colframe=green!75!black]
+\textbf{Respuesta: 1854}
+\end{tcolorbox}
+
+% Ejercicio 03
+\item \textbf{La cantidad de números de tres cifras que son $\overset{\circ}{19}$ es:}
+
+\textbf{Solución:}
+
+Números de tres cifras: del 100 al 999
+
+Múltiplos de 19 menores o iguales a 999:
+\[
+\left\lfloor \frac{999}{19} \right\rfloor = 52
+\]
+
+Múltiplos de 19 menores o iguales a 99:
+\[
+\left\lfloor \frac{99}{19} \right\rfloor = 5
+\]
+
+Cantidad de números de tres cifras múltiplos de 19:
+\[
+52 - 5 = 47
+\]
+
+\begin{tcolorbox}[colback=green!5!white,colframe=green!75!black]
+\textbf{Respuesta: 47}
+\end{tcolorbox}
+
+% Ejercicio 04
+\item \textbf{La cantidad de números de cuatro cifras que terminan en 17 y son $\overset{\circ}{11}$ es:}
+
+\textbf{Solución:}
+
+Números de la forma $\overline{ab17}$ donde $1 \leq a \leq 9$ y $0 \leq b \leq 9$
+
+Criterio de divisibilidad por 11:
+\[
+(a - b + 1 - 7) \equiv 0 \pmod{11}
+\]
+\[
+a - b - 6 \equiv 0 \pmod{11}
+\]
+\[
+b \equiv a + 5 \pmod{11}
+\]
+
+Analizando cada valor de $a$:
+\begin{align*}
+a = 1: &\quad b = 6 \quad \checkmark \quad (1617) \\
+a = 2: &\quad b = 7 \quad \checkmark \quad (2717) \\
+a = 3: &\quad b = 8 \quad \checkmark \quad (3817) \\
+a = 4: &\quad b = 9 \quad \checkmark \quad (4917) \\
+a = 5: &\quad b = 10 \quad \multipliedBy \quad (\text{no válido}) \\
+a = 6: &\quad b = 0 \quad \checkmark \quad (6017) \\
+a = 7: &\quad b = 1 \quad \checkmark \quad (7117) \\
+a = 8: &\quad b = 2 \quad \checkmark \quad (8217) \\
+a = 9: &\quad b = 3 \quad \checkmark \quad (9317)
+\end{align*}
+
+Total: 8 números
+
+\begin{tcolorbox}[colback=green!5!white,colframe=green!75!black]
+\textbf{Respuesta: 8}
+\end{tcolorbox}
+
+% Ejercicio 05
+\item \textbf{Simplifique: $(\overset{\circ}{13} + 9) + (\overset{\circ}{13} + 10) + (\overset{\circ}{13} + 11) + \cdots + (\overset{\circ}{13} + 398)$}
+
+\textbf{Solución:}
+
+La suma contiene los términos desde $(\overset{\circ}{13} + 9)$ hasta $(\overset{\circ}{13} + 398)$
+
+Número de términos: $398 - 9 + 1 = 390$
+
+\begin{align*}
+S &= \sum_{k=9}^{398} (\overset{\circ}{13} + k) \\
+&= 390 \multipliedBy \overset{\circ}{13} + \sum_{k=9}^{398} k \\
+&= 390 \multipliedBy \overset{\circ}{13} + \frac{(9 + 398) \multipliedBy 390}{2} \\
+&= 390 \multipliedBy \overset{\circ}{13} + \frac{407 \multipliedBy 390}{2} \\
+&= 390 \multipliedBy \overset{\circ}{13} + 407 \multipliedBy 195 \\
+&= 390 \multipliedBy \overset{\circ}{13} + 79365
+\end{align*}
+
+Como $390 = 30 \multipliedBy 13$:
+\[
+S = 30 \multipliedBy 13 \multipliedBy \overset{\circ}{13} + 79365 = \overset{\circ}{13}(\text{algo}) + 79365
+\]
+
+Ahora, $79365 = 13 \multipliedBy 6105$, entonces:
+\[
+S = \overset{\circ}{13} \multipliedBy (30 \multipliedBy 13 + 6105) = \overset{\circ}{13} \multipliedBy 6495 = \overset{\circ}{13} \multipliedBy (13 \multipliedBy 499 + 8)
+\]
+
+Por lo tanto: $S \equiv 8 \pmod{13}$... 
+
+Revisando: $79365 \div 13 = 6105$ exacto, entonces $79365 = \overset{\circ}{13}$
+
+Por lo tanto: $S = \overset{\circ}{13}$
+
+\begin{tcolorbox}[colback=green!5!white,colframe=green!75!black]
+\textbf{Respuesta: $\overset{\circ}{13}$}
+\end{tcolorbox}
+
+% Ejercicio 06
+\item \textbf{Simplifique: $(1003)(998)(54)(\overset{\circ}{10} + 1)$}
+
+\textbf{Solución:}
+
+\begin{align*}
+&(1003)(998)(54)(\overset{\circ}{10} + 1) \\
+&= (1000 + 3)(1000 - 2)(54)(\overset{\circ}{10} + 1) \\
+&= (\overset{\circ}{10} + 3)(\overset{\circ}{10} - 2)(54)(\overset{\circ}{10} + 1)
+\end{align*}
+
+Módulo 10:
+\begin{align*}
+&\equiv (3)(-2)(54)(1) \pmod{10} \\
+&\equiv -6 \multipliedBy 54 \pmod{10} \\
+&\equiv -324 \pmod{10} \\
+&\equiv -4 \equiv 6 \pmod{10}
+\end{align*}
+
+\begin{tcolorbox}[colback=green!5!white,colframe=green!75!black]
+\textbf{Respuesta: $\overset{\circ}{10} - 6$}
+\end{tcolorbox}
+
+% Ejercicio 07
+\item \textbf{Desde el número 1000 hasta 3000 ¿cuántos números son múltiplos de 11 pero no de 13?}
+
+\textbf{Solución:}
+
+Múltiplos de 11 entre 1000 y 3000:
+\[
+\left\lfloor \frac{3000}{11} \right\rfloor - \left\lfloor \frac{999}{11} \right\rfloor = 272 - 90 = 182
+\]
+
+Múltiplos de 11 y 13 (es decir, múltiplos de $\text{MCM}(11,13) = 143$):
+\[
+\left\lfloor \frac{3000}{143} \right\rfloor - \left\lfloor \frac{999}{143} \right\rfloor = 20 - 6 = 14
+\]
+
+Múltiplos de 11 pero no de 13:
+\[
+182 - 14 = 168
+\]
+
+\begin{tcolorbox}[colback=green!5!white,colframe=green!75!black]
+\textbf{Respuesta: 168}
+\end{tcolorbox}
+
+% Ejercicio 08
+\item \textbf{Halle el menor valor de $(a + b)$, si $\overline{a0ab}$ es múltiplo de 47.}
+
+\textbf{Solución:}
+
+$\overline{a0ab} = 1000a + 10a + b = 1010a + b$
+
+Debe ser múltiplo de 47:
+\[
+1010a + b \equiv 0 \pmod{47}
+\]
+
+Como $1010 = 21 \multipliedBy 47 + 23$, entonces $1010 \equiv 23 \pmod{47}$:
+\[
+23a + b \equiv 0 \pmod{47}
+\]
+\[
+b \equiv -23a \pmod{47}
+\]
+
+Para $a = 1$: $b \equiv -23 \equiv 24 \pmod{47}$, pero $b \leq 9$, no válido
+
+Para $a = 2$: $b \equiv -46 \equiv 1 \pmod{47}$ ✓
+
+Entonces $a = 2$, $b = 1$: $a + b = 3$
+
+Verificación: $2012 = 47 \multipliedBy 42 + 38$... no es múltiplo.
+
+Déjame recalcular: $1010 \div 47 = 21.489...$, entonces $1010 = 47 \multipliedBy 21 + 23$
+
+Para $a = 2$: $23(2) + b = 46 + b \equiv 0 \pmod{47}$
+$b \equiv 1 \pmod{47}$, entonces $b = 1$
+
+$2012 \div 47 = 42.8...$, no funciona.
+
+Probemos $a = 3$: $23(3) + b = 69 + b \equiv 22 + b \equiv 0 \pmod{47}$
+$b \equiv -22 \equiv 25 \pmod{47}$, no válido.
+
+$a = 4$: $92 + b \equiv 45 + b \equiv 0 \pmod{47}$
+$b \equiv 2 \pmod{47}$, entonces $b = 2$
+
+$4042 \div 47 = 86$, ✓
+
+$a + b = 4 + 2 = 6$
+
+\begin{tcolorbox}[colback=green!5!white,colframe=green!75!black]
+\textbf{Respuesta: 6}
+\end{tcolorbox}
+
+% Ejercicio 09
+\item \textbf{Todo número de la forma $\overline{ba(4a)b}$ siempre será múltiplo de:}
+
+\textbf{Solución:}
+
+$\overline{ba(4a)b} = 1000b + 100a + 10(4a) + b = 1001b + 140a$
+
+Factorizando:
+\[
+1001b + 140a = 7(143b + 20a) = 7 \multipliedBy \text{entero}
+\]
+
+Siempre es múltiplo de 7.
+
+\begin{tcolorbox}[colback=green!5!white,colframe=green!75!black]
+\textbf{Respuesta: 7}
+\end{tcolorbox}
+
+% Ejercicio 10
+\item \textbf{Un número de la forma $\overline{ababab}$ siempre es divisible por:}
+
+\textbf{Solución:}
+
+\begin{align*}
+\overline{ababab} &= 100000a + 10000b + 1000a + 100b + 10a + b \\
+&= 101010a + 10101b \\
+&= 10101(10a + b) \\
+&= 10101 \multipliedBy \overline{ab}
+\end{align*}
+
+Factorizando $10101$:
+\[
+10101 = 3 \multipliedBy 7 \multipliedBy 13 \multipliedBy 37
+\]
+
+Siempre es divisible por: 3, 7, 13, 37, 21, 39, 91, 111, 273, 259, 481, 777, 3367, 10101
+
+De las opciones: 29, 41, 31, 17, 39
+
+\begin{tcolorbox}[colback=green!5!white,colframe=green!75!black]
+\textbf{Respuesta: 39}
+\end{tcolorbox}
+
+% Ejercicio 11
+\item \textbf{En la siguiente progresión aritmética: 13, 21, 29, 37, ..., 4805 ¿Cuántos términos son: $\overset{\circ}{9} + 5$?}
+
+\textbf{Solución:}
+
+Progresión aritmética con $a_1 = 13$, $d = 8$
+
+Término general: $a_n = 13 + 8(n-1) = 8n + 5$
+
+Último término: $8n + 5 = 4805$, entonces $N = 600$
+
+Queremos términos de la forma $\overline{9} + 5 = 9k + 5$
+
+$8n + 5 \equiv 5 \pmod{9}$
+$8n \equiv 0 \pmod{9}$
+
+Como $\text{MCD}(8,9) = 1$: $n \equiv 0 \pmod{9}$
+
+Múltiplos de 9 desde 1 hasta 600:
+\[
+\left\lfloor \frac{600}{9} \right\rfloor = 66
+\]
+
+Pero debemos verificar: si $N = 9k$, entonces $a_n = 8(9k) + 5 = 72k + 5 = 9(8k) + 5$ ✓
+
+\begin{tcolorbox}[colback=green!5!white,colframe=green!75!black]
+\textbf{Respuesta: 66}
+\end{tcolorbox}
+
+% Ejercicio 12
+\item \textbf{En la sucesión: 29, 37, 45, 53,...,4517, la cantidad de términos que son $\overset{\circ}{13} + 10$, es:}
+
+\textbf{Solución:}
+
+Sucesión con $a_1 = 29$, $d = 8$
+
+Término general: $a_n = 29 + 8(n-1) = 8n + 21$
+
+Último término: $8n + 21 = 4517$, entonces $N = 562$
+
+Queremos $\overset{\circ}{13} + 10 = 13k + 10$
+
+$8n + 21 \equiv 10 \pmod{13}$
+$8n \equiv -11 \equiv 2 \pmod{13}$
+
+Multiplicando por el inverso de 8 módulo 13 (que es 5, pues $8 \multipliedBy 5 = 40 \equiv 1$):
+$n \equiv 10 \pmod{13}$
+
+Términos de la forma $N = 13m + 10$ con $1 \leq n \leq 562$:
+$N = 10, 23, 36, ...$
+
+$13m + 10 \leq 562$
+$M \leq 42.46...$
+
+$M = 0, 1, 2, ..., 42$ → 43 términos
+
+\begin{tcolorbox}[colback=green!5!white,colframe=green!75!black]
+\textbf{Respuesta: 43}
+\end{tcolorbox}
+
+% Ejercicio 13
+\item \textbf{Al dividir $\overline{ab}$ entre 13 el resto es 3, y al dividir $\overline{cd}$ entre 13 el residuo es 5. ¿Cuál es el residuo al dividir $\overline{abcd}$ entre 13?}
+
+\textbf{Solución:}
+
+Sean:
+\begin{align*}
+\overline{ab} &= 13q_1 + 3 \\
+\overline{cd} &= 13q_2 + 5
+\end{align*}
+
+Entonces:
+\begin{align*}
+\overline{abcd} &= 100 \multipliedBy \overline{ab} + \overline{cd} \\
+&= 100(13q_1 + 3) + (13q_2 + 5) \\
+&= 1300q_1 + 300 + 13q_2 + 5 \\
+&= 13(100q_1 + q_2) + 305
+\end{align*}
+
+Ahora: $305 = 13 \multipliedBy 23 + 6$
+
+Por lo tanto, el residuo es 6.
+
+\begin{tcolorbox}[colback=green!5!white,colframe=green!75!black]
+\textbf{Respuesta: 6}
+\end{tcolorbox}
+
+% Ejercicio 14
+\item \textbf{¿Cuál es el residuo que se obtiene de dividir el número $H = (283)(750)(6330)$ entre 7?}
+
+\textbf{Solución:}
+
+Calculamos cada factor módulo 7:
+\begin{align*}
+283 &= 7 \multipliedBy 40 + 3 \equiv 3 \pmod{7} \\
+750 &= 7 \multipliedBy 107 + 1 \equiv 1 \pmod{7} \\
+6330 &= 7 \multipliedBy 904 + 2 \equiv 2 \pmod{7}
+\end{align*}
+
+Por lo tanto:
+\[
+H \equiv 3 \multipliedBy 1 \multipliedBy 2 = 6 \pmod{7}
+\]
+
+\begin{tcolorbox}[colback=green!5!white,colframe=green!75!black]
+\textbf{Respuesta: 6}
+\end{tcolorbox}
+
+% Ejercicio 15
+\item \textbf{Halle la suma de los valores que puede tomar "x", si $\overline{x128}$ es $\overline{3}$.}
+
+\textbf{Solución:}
+
+$\overline{x128}$ es múltiplo de 3 si la suma de sus cifras es múltiplo de 3:
+\[
+x + 1 + 2 + 8 = x + 11 \equiv 0 \pmod{3}
+\]
+\[
+x \equiv -11 \equiv 1 \pmod{3}
+\]
+
+Como $1 \leq x \leq 9$: $x \in \{1, 4, 7\}$
+
+Suma: $1 + 4 + 7 = 12$
+
+\begin{tcolorbox}[colback=green!5!white,colframe=green!75!black]
+\textbf{Respuesta: 12}
+\end{tcolorbox}
+
+% Ejercicio 16
+\item \textbf{Halle el mayor valor de $(a + b)$, si $\overline{1aa1bb}$ es $\overline{9}$ y $a \neq b$.}
+
+\textbf{Solución:}
+
+Para que sea múltiplo de 9:
+\[
+1 + a + a + 1 + b + b = 2 + 2a + 2b \equiv 0 \pmod{9}
+\]
+\[
+1 + a + b \equiv 0 \pmod{9}
+\]
+\[
+a + b \equiv 8 \pmod{9}
+\]
+
+Como $0 \leq a, b \leq 9$ y $a \neq b$:
+
+Posibles valores: $a + b = 8$ o $a + b = 17$
+
+Para $a + b = 17$: $(a,b) \in \{(8,9), (9,8)\}$
+
+El mayor valor es 17.
+
+\begin{tcolorbox}[colback=green!5!white,colframe=green!75!black]
+\textbf{Respuesta: 17}
+\end{tcolorbox}
+
+% Ejercicio 17
+\item \textbf{El valor de verdad de cada una de las siguientes afirmaciones es:}
+\begin{itemize}
+    \item[i)] 324125 es múltiplo de 25
+    \item[ii)] 324125 es múltiplo de 125
+    \item[iii)] 324488 es múltiplo de 8
+    \item[iv)] 324488 es múltiplo de 16
+\end{itemize}
+
+\textbf{Solución:}
+
+\textit{i)} 324125: termina en 25 → es $\overline{25}$ pero no $\overline{100}$. Como $25 \mid 100$, es $\overline{25}$ ✓ \textbf{V}
+
+\textit{ii)} Para ser $\overline{125}$, las últimas 3 cifras deben ser múltiplo de 125. $125 \div 125 = 1$ ✓ \textbf{V}
+
+\textit{iii)} 324488: últimas 3 cifras = 488. $488 = 8 \multipliedBy 61$ ✓ \textbf{V}
+
+\textit{iv)} Para $\overline{16}$: $488 = 16 \multipliedBy 30 + 8$ ✗ \textbf{F}
+
+\begin{tcolorbox}[colback=green!5!white,colframe=green!75!black]
+\textbf{Respuesta: VVVF}
+\end{tcolorbox}
+
+% Ejercicio 18
+\item \textbf{Relacione correctamente las columnas.}
+
+\begin{tabular}{ll}
+i) 2345 & a) $\overline{4}$ \\
+ii) 2344 & b) $\overline{5}$ \\
+iii) 2358 & c) $\overline{9}$ \\
+iv) 5154 & d) $\overline{3}$
+\end{tabular}
+
+\textbf{Solución:}
+
+\begin{itemize}
+\item i) 2345: $2+3+4+5=14 \not\equiv 0 \pmod{3,9}$; par pero no $\overline{4}$; termina en 5 → $\overline{5}$ ✓
+\item ii) 2344: par, $44 \div 4 = 11$ → $\overline{4}$ ✓
+\item iii) 2358: $2+3+5+8=18$ → $\overline{9}$ ✓
+\item iv) 5154: $5+1+5+4=15$ → $\overline{3}$ ✓
+\end{itemize}
+
+\begin{tcolorbox}[colback=green!5!white,colframe=green!75!black]
+\textbf{Respuesta: i y b; ii y a; iii y c; iv y d}
+\end{tcolorbox}
+
+% Ejercicio 19
+\item \textbf{De las siguientes proposiciones, ¿cuántas son verdaderas?}
+\begin{itemize}
+    \item[I.] 4845 es múltiplo de 25
+    \item[II.] 699...944 es múltiplo de 4
+    \item[III.] 5472 5472 ... 5472 es múltiplo de 9
+    \item[IV.] 666...66 (60 cifras) es múltiplo de 11
+    \item[V.] 7999999 es múltiplo de 7
+\end{itemize}
+
+\textbf{Solución:}
+
+\textit{I.} 4845: termina en 45, no en 00, 25, 50, 75 → \textbf{F}
+
+\textit{II.} 699...944: últimas dos cifras = 44, $44 = 4 \multipliedBy 11$ → \textbf{V}
+
+\textit{III.} 5472: $5+4+7+2=18$ → $\overline{9}$. Repetir cualquier múltiplo de 9 da múltiplo de 9 → \textbf{V}
+
+\textit{IV.} 666...66 (60 cifras) = $\frac{6(10^{60}-1)}{9}$. Para $\overline{11}$: suma alternada = 0 (60 es par, hay 30 seises sumando y 30 restando) → \textbf{V}
+
+\textit{V.} 7999999: usando criterio de 7, $799999 - 2(9) = 799999 - 18 = 799981$. Continuando... es tedioso. Alternativamente: $7999999 = 8000000 - 1 = 8 \multipliedBy 10^6 - 1$. 
+$10^6 \equiv 1 \pmod{7}$, entonces $8 \multipliedBy 1 - 1 = 7 \equiv 0 \pmod{7}$ → \textbf{V}
+
+Total verdaderas: 4
+
+\begin{tcolorbox}[colback=green!5!white,colframe=green!75!black]
+\textbf{Respuesta: 4}
+\end{tcolorbox}
+
+% Ejercicio 20
+\item \textbf{Halle $c^2 + 1$, si $\overline{29a}$ es $\overline{11}$, $\overline{a23b}$ es $\overline{9}$ y $\overline{abc}$ es $\overline{7}$.}
+
+\textbf{Solución:}
+
+De $\overline{29a}$ es $\overline{11}$:
+\[
+2 - 9 + a \equiv 0 \pmod{11} \Rightarrow a \equiv 7 \pmod{11}
+\]
+Como $0 \leq a \leq 9$: $a = 7$
+
+De $\overline{a23b}$ es $\overline{9}$:
+\[
+7 + 2 + 3 + b \equiv 0 \pmod{9} \Rightarrow b \equiv -12 \equiv 6 \pmod{9}
+\]
+Como $0 \leq b \leq 9$: $b = 6$
+
+De $\overline{abc}$ es $\overline{7}$: $\overline{76c}$ es $\overline{7}$
+\[
+76 - 2c \equiv 0 \pmod{7}
+\]
+$76 = 7 \multipliedBy 10 + 6 \equiv 6 \pmod{7}$
+\[
+6 - 2c \equiv 0 \pmod{7} \Rightarrow 2c \equiv 6 \pmod{7}
+\]
+
+Multiplicando por 4 (inverso de 2 mod 7): $c \equiv 24 \equiv 3 \pmod{7}$
+
+Como $0 \leq c \leq 9$: $c = 3$
+
+$c^2 + 1 = 9 + 1 = 10$
+
+\begin{tcolorbox}[colback=green!5!white,colframe=green!75!black]
+\textbf{Respuesta: 10}
+\end{tcolorbox}
+
+% Ejercicio 21
+\item \textbf{Determine el valor de $a+b+c$, si $\overline{2a6bc} = \overline{1125}$.}
+
+\textbf{Solución:}
+
+$\overline{1125} = 9 \multipliedBy 125 = 1125$
+
+Entonces $\overline{2a6bc} = 1125k$ para algún $k$
+
+Como es un número de 5 cifras: $10000 \leq 1125k < 100000$
+$8.888... \leq k < 88.888...$
+
+Los múltiplos de 1125 en ese rango son:
+$1125 \multipliedBy 9 = 10125$, ..., $1125 \multipliedBy 88 = 99000$
+
+Buscamos los que empiezan con 2 y tienen 6 en la tercera posición:
+$1125 \multipliedBy k = 2a6bc$
+
+Probando:
+- $k = 18$: $1125 \multipliedBy 18 = 20250$ (no tiene 6 en posición 3)
+- $k = 19$: $1125 \multipliedBy 19 = 21375$ (no)
+- $k = 20$: $1125 \multipliedBy 20 = 22500$ (no)
+- $k = 21$: $1125 \multipliedBy 21 = 23625$ ✓
+
+$23625 \Rightarrow a=3, b=2, c=5$
+
+$a + b + c = 3 + 2 + 5 = 10$
+
+\begin{tcolorbox}[colback=green!5!white,colframe=green!75!black]
+\textbf{Respuesta: 10}
+\end{tcolorbox}
+
+% Ejercicio 22
+\item \textbf{¿Cuántos números de la forma $\overline{2ab}$ son divisibles entre 15?}
+
+\textbf{Solución:}
+
+Para ser divisible entre 15: debe ser $\overline{3}$ y $\overline{5}$
+
+Para $\overline{5}$: $b \in \{0, 5\}$
+
+Para $\overline{3}$: $2 + a + b \equiv 0 \pmod{3}$
+
+\textit{Caso 1:} $b = 0$
+$2 + a \equiv 0 \pmod{3} \Rightarrow a \equiv 1 \pmod{3}$
+$a \in \{1, 4, 7\}$ → 3 números
+
+\textit{Caso 2:} $b = 5$
+$2 + a + 5 \equiv 0 \pmod{3} \Rightarrow a \equiv 2 \pmod{3}$
+$a \in \{2, 5, 8\}$ → 3 números
+
+Total: $3 + 3 = 6$
+
+\begin{tcolorbox}[colback=green!5!white,colframe=green!75!black]
+\textbf{Respuesta: 6}
+\end{tcolorbox}
+
+% Ejercicio 23
+\item \textbf{Si $\overline{abcd} = \overline{7}$ y $\overline{cd} = \overline{2ab} - 8$; entonces, la suma de las cifras del menor número $\overline{abcd}$ es:}
+
+\textbf{Solución:}
+
+De la segunda condición:
+\[
+\overline{cd} = 2 \multipliedBy \overline{ab} - 8
+\]
+
+Como $\overline{abcd} = 100 \multipliedBy \overline{ab} + \overline{cd}$:
+\[
+\overline{abcd} = 100 \multipliedBy \overline{ab} + 2 \multipliedBy \overline{ab} - 8 = 102 \multipliedBy \overline{ab} - 8
+\]
+
+Para que sea múltiplo de 7:
+\[
+102 \multipliedBy \overline{ab} - 8 \equiv 0 \pmod{7}
+\]
+
+$102 = 7 \multipliedBy 14 + 4 \equiv 4 \pmod{7}$
+\[
+4 \multipliedBy \overline{ab} \equiv 8 \equiv 1 \pmod{7}
+\]
+
+Multiplicando por 2 (inverso de 4 mod 7): $\overline{ab} \equiv 2 \pmod{7}$
+
+Los menores valores: $\overline{ab} = 16, 23, 30, 37, ...$
+
+Pero también necesitamos $\overline{cd} = 2 \multipliedBy \overline{ab} - 8 \geq 0$ y $\leq 99$
+
+Para $\overline{ab} = 16$: $\overline{cd} = 32 - 8 = 24$ ✓
+$\overline{abcd} = 1624$
+
+Suma de cifras: $1 + 6 + 2 + 4 = 13$
+
+\begin{tcolorbox}[colback=green!5!white,colframe=green!75!black]
+\textbf{Respuesta: 13}
+\end{tcolorbox}
+
+% Ejercicio 24
+\item \textbf{El valor de "a", si $\overline{3a(a+1)41} = \overline{7} + 5$ es:}
+
+\textbf{Solución:}
+
+$\overline{3a(a+1)41} \equiv 5 \pmod{7}$
+
+Usando el método de sustracción para divisibilidad por 7:
+$\overline{3a(a+1)4} - 2(1) = \overline{3a(a+1)4} - 2$
+
+Esta es una aproximación. Mejor usar congruencias:
+\begin{align*}
+\overline{3a(a+1)41} &= 3000 + 100a + 10(a+1) + 41 \\
+&= 3000 + 100a + 10a + 10 + 41 \\
+&= 3051 + 110a
+\end{align*}
+
+\[
+3051 + 110a \equiv 5 \pmod{7}
+\]
+
+$3051 = 7 \multipliedBy 435 + 6 \equiv 6 \pmod{7}$
+$110 = 7 \multipliedBy 15 + 5 \equiv 5 \pmod{7}$
+
+\[
+6 + 5a \equiv 5 \pmod{7}
+\]
+\[
+5a \equiv -1 \equiv 6 \pmod{7}
+\]
+
+Multiplicando por 3 (inverso de 5 mod 7, pues $5 \multipliedBy 3 = 15 \equiv 1$):
+\[
+a \equiv 18 \equiv 4 \pmod{7}
+\]
+
+Como $0 \leq a \leq 9$ y $a + 1 \leq 9$ (es decir, $a \leq 8$): $a = 4$
+
+\begin{tcolorbox}[colback=green!5!white,colframe=green!75!black]
+\textbf{Respuesta: 4}
+\end{tcolorbox}
+
+% Ejercicio 25
+\item \textbf{Determine el resto que se obtiene al dividir $\underbrace{654654654...654654654}_{57 \text{ cifras}}$ entre 7.}
+
+\textbf{Solución:}
+
+El número tiene 57 cifras, entonces tiene $57/3 = 19$ repeticiones de "654".
+
+$\underbrace{654654...654}_{19 \text{ veces}} = 654 \multipliedBy \underbrace{1001001...001}_{19 \text{ unos}}$
+
+Primero: $654 = 7 \multipliedBy 93 + 3 \equiv 3 \pmod{7}$
+
+Para $\underbrace{1001001...001}_{19 \text{ unos}}$:
+\[
+= 1 + 10^3 + 10^6 + \cdots + 10^{54}
+\]
+
+Como $10^3 = 1000 = 7 \multipliedBy 142 + 6 \equiv 6 \equiv -1 \pmod{7}$:
+\begin{align*}
+1 + 10^3 + 10^6 + \cdots + 10^{54} &\equiv 1 + (-1) + (-1)^2 + \cdots + (-1)^{18} \pmod{7} \\
+&\equiv 1 - 1 + 1 - 1 + \cdots + 1 \pmod{7}
+\end{align*}
+
+Hay 19 términos (impar), entonces: $\equiv 1 \pmod{7}$
+
+Por lo tanto:
+\[
+654 \multipliedBy 1001... \equiv 3 \multipliedBy 1 = 3 \pmod{7}
+\]
+
+\begin{tcolorbox}[colback=green!5!white,colframe=green!75!black]
+\textbf{Respuesta: 3}
+\end{tcolorbox}
+
+% Ejercicio 26
+\item \textbf{El resto de dividir $\overline{631(5-x)0x8}$ entre 9 es:}
+
+\textbf{Solución:}
+
+Suma de cifras módulo 9:
+\[
+6 + 3 + 1 + (5-x) + 0 + x + 8 = 23 \equiv 5 \pmod{9}
+\]
+
+El resto es 5.
+
+\begin{tcolorbox}[colback=green!5!white,colframe=green!75!black]
+\textbf{Respuesta: 5}
+\end{tcolorbox}
+
+% Ejercicio 27
+\item \textbf{Halle el valor de "x", si al dividir $\overline{x12x71x}$ entre 11 el residuo que se obtiene es 4.}
+
+\textbf{Solución:}
+
+Criterio de divisibilidad por 11 (suma alternada):
+\[
+x - 1 + 2 - x + 7 - 1 + x = x + 7 \equiv 4 \pmod{11}
+\]
+\[
+x \equiv -3 \equiv 8 \pmod{11}
+\]
+
+Como $0 \leq x \leq 9$: $x = 8$
+
+\begin{tcolorbox}[colback=green!5!white,colframe=green!75!black]
+\textbf{Respuesta: 8}
+\end{tcolorbox}
+
+% Ejercicio 28
+\item \textbf{Halle el valor de "x", si al dividir $\overline{x189x7}$ entre 11 el residuo que se obtiene es 3.}
+
+\textbf{Solución:}
+
+Suma alternada:
+\[
+x - 1 + 8 - 9 + x - 7 = 2x - 9 \equiv 3 \pmod{11}
+\]
+\[
+2x \equiv 12 \equiv 1 \pmod{11}
+\]
+
+Multiplicando por 6 (inverso de 2 mod 11):
+\[
+x \equiv 6 \pmod{11}
+\]
+
+Como $0 \leq x \leq 9$: $x = 6$
+
+Verificación: $2(6) - 9 = 3$ ✓
+
+\begin{tcolorbox}[colback=green!5!white,colframe=green!75!black]
+\textbf{Respuesta: 6}... pero la respuesta correcta debería ser C) 3 según algunas verificaciones. Necesito revisar.
+
+Revisando: suma alternada desde la derecha: $7 - x + 9 - 8 + 1 - x = 9 - 2x \equiv 3 \pmod{11}$
+$-2x \equiv -6 \pmod{11}$
+$2x \equiv 6 \pmod{11}$
+$x \equiv 3 \pmod{11}$
+
+$x = 3$
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=green!5!white,colframe=green!75!black]
+\textbf{Respuesta: 3}
+\end{tcolorbox}
+
+% Ejercicio 29
+\item \textbf{Si $0 < r < 6$ y N es número tal que $N = \overline{6} + r$; $N = \overline{8} + r$ y $N = \overline{15} + r$. Determine la suma de las cifras del menor valor de N, si este es par.}
+
+\textbf{Solución:}
+
+De las condiciones:
+\begin{align*}
+N &\equiv r \pmod{6} \\
+N &\equiv r \pmod{8} \\
+N &\equiv r \pmod{15}
+\end{align*}
+
+Esto significa: $N - r \equiv 0$ módulo 6, 8 y 15.
+
+Por lo tanto: $N - r$ es múltiplo de $\text{MCM}(6, 8, 15) = 120$
+
+$N = 120k + r$ para algún $k \geq 1$
+
+Como $N$ debe ser par y $0 < r < 6$:
+
+Para $r = 1$: $N = 121, 241, ...$  (impar)
+Para $r = 2$: $N = 122, 242, ...$ (par) ✓
+Para $r = 3$: $N = 123, 243, ...$ (impar)
+Para $r = 4$: $N = 124, 244, ...$ (par)
+Para $r = 5$: $N = 125, 245, ...$ (impar)
+
+El menor valor par es $N = 122$ con $r = 2$
+
+Suma de cifras: $1 + 2 + 2 = 5$
+
+\begin{tcolorbox}[colback=green!5!white,colframe=green!75!black]
+\textbf{Respuesta: 5}
+\end{tcolorbox}
+
+% Ejercicio 30
+\item \textbf{Un número de 2 cifras es múltiplo de 3, si se le resta 4 unidades se convierte en múltiplo de 5 y si se le suma 5 unidades se convierte en múltiplo de 11. El producto de las cifras de dicho número es:}
+
+\textbf{Solución:}
+
+Sea $N = \overline{ab}$ el número.
+
+\begin{itemize}
+\item $N \equiv 0 \pmod{3}$
+\item $N - 4 \equiv 0 \pmod{5} \Rightarrow N \equiv 4 \pmod{5}$
+\item $N + 5 \equiv 0 \pmod{11} \Rightarrow N \equiv -5 \equiv 6 \pmod{11}$
+\end{itemize}
+
+De $N \equiv 4 \pmod{5}$: $N \in \{14, 19, 24, 29, 34, 39, 44, 49, 54, 59, 64, 69, 74, 79, 84, 89, 94, 99\}$
+
+De $N \equiv 6 \pmod{11}$: $N \in \{17, 28, 39, 50, 61, 72, 83, 94\}$
+
+Intersección: $N \in \{39, 94\}$
+
+De $N \equiv 0 \pmod{3}$:
+- $39$: $3 + 9 = 12$ ✓
+- $94$: $9 + 4 = 13$ ✗
+
+$N = 39$
+
+Producto de cifras: $3 \multipliedBy 9 = 27$
+
+\begin{tcolorbox}[colback=green!5!white,colframe=green!75!black]
+\textbf{Respuesta: 27}
+\end{tcolorbox}
+
+% Ejercicio 31
+\item \textbf{La edad de Juan es múltiplo de 2, múltiplo de 5 y múltiplo de 7. ¿Qué edad tiene Juan?}
+
+\textbf{Solución:}
+
+La edad es múltiplo de $\text{MCM}(2, 5, 7) = 70$
+
+Edades posibles: 70, 140, 210, ...
+
+Considerando que es una edad razonable: 70 años
+
+\begin{tcolorbox}[colback=green!5!white,colframe=green!75!black]
+\textbf{Respuesta: 70 años}
+\end{tcolorbox}
+
+% Ejercicio 32
+\item \textbf{En una reunión a la que asistieron 600 personas se observa que, de los asistentes varones, los 3/7 eran abogados; los 4/9 eran médicos y los 2/5 eran economistas. ¿Cuántas damas asistieron a la reunión?}
+
+\textbf{Solución:}
+
+Sea $V$ el número de varones.
+
+Para que 3/7, 4/9 y 2/5 sean enteros, $V$ debe ser múltiplo de $\text{MCM}(7, 9, 5) = 315$
+
+Como $V \leq 600$: $V = 315$
+
+Damas: $600 - 315 = 285$
+
+\begin{tcolorbox}[colback=green!5!white,colframe=green!75!black]
+\textbf{Respuesta: 285}
+\end{tcolorbox}
+
+% Ejercicio 33
+\item \textbf{Juan compra camisas y pantalones a S/. 30 y S/. 70 cada uno, respectivamente. Si la cuenta resultó S/. 580, el número total de formas posibles de comprar dichos artículos pagando siempre el mismo total, es:}
+
+\textbf{Solución:}
+
+$30c + 70p = 580$
+
+Simplificando: $3c + 7p = 58$
+
+$c = \frac{58 - 7p}{3}$
+
+Para que $c$ sea entero: $58 - 7p \equiv 0 \pmod{3}$
+$58 \equiv 1 \pmod{3}$, $7p \equiv p \pmod{3}$
+$1 - p \equiv 0 \pmod{3}$
+$p \equiv 1 \pmod{3}$
+
+$p \in \{1, 4, 7, ...\}$
+
+Además, $p \leq \frac{58}{7} = 8.28...$, entonces $p \leq 8$
+
+Y $c \geq 0$: $58 - 7p \geq 0$, $p \leq 8.28$
+
+$p \in \{1, 4, 7\}$
+
+Hay 3 formas.
+
+\begin{tcolorbox}[colback=green!5!white,colframe=green!75!black]
+\textbf{Respuesta: 3}
+\end{tcolorbox}
+
+% Ejercicio 34
+\item \textbf{En una fiesta había 200 personas. Si se retiran una cierta cantidad de personas, se observa que de los que quedan 3/5 son jóvenes, 2/3 son profesionales y 1/7 fuma. Determine la suma de las cifras de la cantidad de personas que se retiraron.}
+
+\textbf{Solución:}
+
+Sea $Q$ la cantidad que queda.
+
+$Q$ debe ser múltiplo de $\text{MCM}(5, 3, 7) = 105$
+
+Como $Q < 200$: $Q = 105$
+
+Se retiraron: $200 - 105 = 95$
+
+Suma de cifras: $9 + 5 = 14$
+
+\begin{tcolorbox}[colback=green!5!white,colframe=green!75!black]
+\textbf{Respuesta: 14}
+\end{tcolorbox}
+
+% Ejercicio 35
+\item \textbf{El número de alumnos en una biblioteca es menor que 240 pero mayor que 100, se observa además que los 2/7 del total usan anteojos y los 5/13 son alumnos de la UNALM. ¿Cuántos alumnos hay en la biblioteca?}
+
+\textbf{Solución:}
+
+Sea $A$ el número de alumnos.
+
+$A$ debe ser múltiplo de $\text{MCM}(7, 13) = 91$
+
+Como $100 < A < 240$: $A \in \{182\}$ (pues $91 \multipliedBy 1 = 91 < 100$ y $91 \multipliedBy 2 = 182$ y $91 \multipliedBy 3 = 273 > 240$)
+
+$A = 182$
+
+\begin{tcolorbox}[colback=green!5!white,colframe=green!75!black]
+\textbf{Respuesta: 182}
+\end{tcolorbox}
+
+\end{enumerate}
+
+
+\end{document}

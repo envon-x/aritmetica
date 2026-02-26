@@ -1,0 +1,121 @@
+% divisibility.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{styles/divisibility}[2026/02/06 My custom divisibility commands]
+
+% Paquetes requeridos
+\RequirePackage{bm}
+\RequirePackage{tikz}
+\RequirePackage{lmodern}
+\RequirePackage{tcolorbox}
+\RequirePackage{amsmath, amssymb}
+\RequirePackage{varwidth} % Necesario para varwidth boxed title
+
+% Librerías de tcolorbox
+\tcbuselibrary{skins, breakable} 
+
+% 1. Definición del entorno base
+\newtcolorbox{Definition}[2][]{
+    enhanced,
+    before skip=10pt,
+    after skip=10pt,
+    colback=white,
+    colframe=red!75!black,
+    fonttitle=\bfseries,
+    title={#2},
+    #1 % Permite pasar opciones extra
+}
+
+% 2. Comando corregido
+% Se define un estilo intermedio para no saturar el \newcommand
+\tcbset{
+    estiloDivisible/.style={
+        enhanced,
+        before skip=2mm,
+        after skip=2mm,
+        colback=red!5,
+        colframe=red!80!black,
+        boxrule=0.5mm,
+        attach boxed title to top left={xshift=1cm,yshift*=1mm-\tcboxedtitleheight},
+        varwidth boxed title*=-3cm,
+        boxed title style={
+            frame code={
+                \path[fill=tcbcolback]
+                ([yshift=-1mm,xshift=-1mm]frame.north west)
+                arc[start angle=0,end angle=180,radius=1mm]
+                ([yshift=-1mm,xshift=1mm]frame.north east)
+                arc[start angle=180,end angle=0,radius=1mm];
+                \path[left color=tcbcolback!60!black,right color=tcbcolback!60!black,
+                    middle color=tcbcolback!80!black]
+                ([xshift=-2mm]frame.north west) -- ([xshift=2mm]frame.north east)
+                [rounded corners=1mm]-- ([xshift=1mm,yshift=-1mm]frame.north east)
+                -- (frame.south east) -- (frame.south west)
+                -- ([xshift=-1mm,yshift=-1mm]frame.north west)
+                [sharp corners]-- cycle;
+            },
+            interior engine=empty,
+        },
+        fonttitle=\bfseries,
+    }
+}
+
+%% ESTILO PARA LOS SUBTÍTULOS DE LAS DIVISIBILIDADES
+\newcommand{\divisibleBy}[3][]{%
+    \begin{Definition}[estiloDivisible, #1]{#2}
+        #3
+    \end{Definition}
+}
+
+
+
+
+
+%% Definición interna de la estética para las fórmulas
+\tcbset{
+    estiloEjemplos/.style={
+        colback=white,
+        colframe=orange!75!black,
+        fonttitle=\bfseries,
+        enhanced,
+        drop shadow,
+        sharp corners=northwest % Un toque decorativo extra
+    }
+}
+
+\tcbset{
+    estiloformula/.style={
+        colback=white,
+        colframe=purple!75,
+        fonttitle=\bfseries,
+        enhanced,
+        drop shadow,
+        sharp corners=northwest % Un toque decorativo extra
+    }
+}
+
+
+
+%% NUEVO ENTORNO 'formula' ULTRA-SIMPLIFICADO: \begin{formula}{Título} ... \end{formula}
+\newenvironment{formula}[1]{%
+    \begin{tcolorbox}[estiloformula, title=#1]
+    \begin{equation*}
+}{%
+    \end{equation*}
+    \end{tcolorbox}
+}
+
+% En tu misestilos.sty
+\newenvironment{formulaNumbered}[1]{%
+    \begin{tcolorbox}[estiloformula, title=#1]
+    \boldmath % Pone los símbolos matemáticos en negrita
+    \begin{equation} % Sin asterisco para que numere
+}{%
+    \end{equation}
+    \end{tcolorbox}
+}
+
+
+
+\endinput
+% source: https://www.underleaf.ai/learn/latex/style-files
+
+

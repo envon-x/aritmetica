@@ -1,0 +1,152 @@
+\section{MÁXIMO COMÚN DIVISOR (MCD)}
+
+\begin{definition}[MCD]
+El \textbf{máximo común divisor} de dos enteros $a$ y $b$ (no ambos cero), denotado $\gcd(a,b)$ o $\text{MCD}(a,b)$, es el mayor entero positivo que divide tanto a $a$ como a $b$.
+\end{definition}
+
+\subsection{Algoritmo de Euclides}
+
+\begin{theorem}[Algoritmo de Euclides]
+Sean $a, b \in \mathbb{Z}$ con $b > 0$. Si $a = bq + r$, entonces:
+\[
+\text{MCD}(a, b) = \text{MCD}(b, r)
+\]
+\end{theorem}
+
+\begin{tcolorbox}[colback=yellow!5!white,colframe=orange!75!black,title=Proceso del Algoritmo de Euclides]
+\begin{align*}
+a &= bq_1 + r_1 \quad &(0 \leq r_1 < b) \\
+b &= r_1q_2 + r_2 \quad &(0 \leq r_2 < r_1) \\
+r_1 &= r_2q_3 + r_3 \quad &(0 \leq r_3 < r_2) \\
+&\vdots \\
+r_{n-2} &= r_{n-1}q_n + r_n \quad &(0 \leq r_n < r_{n-1}) \\
+r_{n-1} &= r_nq_{n+1} + 0
+\end{align*}
+Entonces $\text{MCD}(a,b) = r_n$ (el último residuo no nulo).
+\end{tcolorbox}
+
+\subsubsection*{Propiedades del MCD}
+
+\begin{proposition}
+Sean $a, b, c, d \in \mathbb{Z}$. Se cumple:
+\begin{enumerate}
+    \item $\text{MCD}(a, b) = \text{MCD}(b, a)$ (Conmutatividad)
+    \item $\text{MCD}(a, 0) = |a|$
+    \item $\text{MCD}(a, 1) = 1$
+    \item $\text{MCD}(a, a) = |a|$
+    \item $\text{MCD}(ka, kb) = k \multipliedBy \text{MCD}(a, b)$ para $k > 0$
+    \item Si $d = \text{MCD}(a, b)$, entonces $\text{MCD}\left(\frac{a}{d}, \frac{b}{d}\right) = 1$
+\end{enumerate}
+\end{proposition}
+
+\subsubsection*{Identidad de Bézout}
+
+\begin{theorem}[Identidad de Bézout]
+Si $d = \text{MCD}(a, b)$, entonces existen enteros $x, y$ tales que:
+\[
+ax + by = d
+\]
+\end{theorem}
+
+
+
+
+\section{MÍNIMO COMÚN MÚLTIPLO (MCM)}
+
+\begin{definition}[MCM]
+El \textbf{mínimo común múltiplo} de dos enteros positivos $a$ y $b$, denotado $\text{lcm}(a,b)$ o $\text{MCM}(a,b)$, es el menor entero positivo que es múltiplo tanto de $a$ como de $b$.
+\end{definition}
+
+\subsection*{Relación entre MCD y MCM}
+
+Para cualesquiera enteros positivos $a$ y $b$, se tiene la siguiente fórmula fundamental:
+
+\begin{formulaNumbered}{Binomio de Newton para múltiplos}
+    \text{MCM}(a,b) \multipliedBy \text{MCD}(a,b) = a \multipliedBy b
+\end{formulaNumbered}
+
+\subsection{Propiedades del MCM}
+
+\begin{proposition}
+Sean $a, b, c \in \mathbb{Z}^+$. Se cumple:
+\begin{enumerate}
+    \item $\text{MCM}(a, b) = \text{MCM}(b, a)$
+    \item $\text{MCM}(a, 1) = a$
+    \item $\text{MCM}(a, a) = a$
+    \item $\text{MCM}(ka, kb) = k \multipliedBy \text{MCM}(a, b)$ para $k > 0$
+    \item Si $a = \multipleOf{b}$, entonces $\text{MCM}(a, b) = a$
+\end{enumerate}
+\end{proposition}
+
+
+
+%%% TODO: E evaluluacion
+
+
+\subsubsection*{Fórmulas con Factorización Prima}
+
+Sea \(a\) y \(b\) dos números enteros positivos, y supongamos que hemos descompuesto ambos en sus factores primos de la forma:
+
+\[
+a = p_1^{\alpha_1} \, p_2^{\alpha_2} \cdots p_k^{\alpha_k}, 
+\quad
+b = p_1^{\beta_1} \, p_2^{\beta_2} \cdots p_k^{\beta_k},
+\]
+
+donde \(p_1, p_2, \dots, p_k\) son **los primos involucrados** en la factorización de \(a\) y \(b\) (si un primo no aparece en un número, su exponente se toma como 0).  
+
+Con esta factorización, podemos calcular de manera directa el **máximo común divisor (MCD)** y el **mínimo común múltiplo (MCM)** usando los exponentes:
+
+\begin{align}
+\text{MCD}(a,b) &= p_1^{\min(\alpha_1,\beta_1)} \, p_2^{\min(\alpha_2,\beta_2)} \cdots p_k^{\min(\alpha_k,\beta_k)}, \\
+\text{MCM}(a,b) &= p_1^{\max(\alpha_1,\beta_1)} \, p_2^{\max(\alpha_2,\beta_2)} \cdots p_k^{\max(\alpha_k,\beta_k)}.
+\end{align}
+
+\textbf{Interpretación:}
+
+\begin{itemize}
+    \item Para el \textbf{MCD}, tomamos el exponente \(\min(\alpha_i,\beta_i)\) de cada primo \(p_i\). Esto asegura que solo se incluyan los factores primos que ambos números tienen en común, con la mayor potencia que puedan compartir.
+    \item Para el \textbf{MCM}, tomamos el exponente \(\max(\alpha_i,\beta_i)\) de cada primo \(p_i\). Esto asegura que el múltiplo contenga todos los factores primos necesarios para incluir a ambos números.
+\end{itemize}
+
+\textbf{Ejemplo:}  
+
+Si \(a = 2^3 \cdot 3^2 \cdot 5\) y \(b = 2^2 \cdot 3^3 \cdot 7\), entonces:
+
+\[
+\text{MCD}(a,b) = 2^2 \cdot 3^2, 
+\quad
+\text{MCM}(a,b) = 2^3 \cdot 3^3 \cdot 5 \cdot 7.
+\]
+
+
+\section{ECUACIONES DIOFÁNTICAS}
+    Son ecuaciones algebraicas cuyas soluciones deben ser \textbf{números enteros} ($\mathbb{Z}$), lo cual es condición necesaria. Se llaman así en honor al matemático griego, Diophantus de Alejandria. Existen de diversa naturaleza; aquí mencionaremos algunos de ellos:
+    \subsubsection{Lineales}
+    \begin{equation}
+        ax + by = c
+    \end{equation}
+
+    Donde $a$, $b$, $c$ se llaman coeficientes y son {números enteros}\footnote{Recuerde que los números enteros son aquellos que varían desde $-\infty, \dots, -2, -1, 0, +1, +2, \dots, \infty$}; $x$, $y$, son las variables,y también deben ser números enteros.
+
+    Estas ecuaciones tienen soluciones enteras si y solo si,
+        \begin{equation}
+            \mcd(a, b) \mid c
+        \end{equation}
+
+        Ejemplo:
+        \[
+        6x + 9y = 3
+        \]
+
+        Como $\gcd(6,9)=3$ y $3 \mid 3$, existen soluciones enteras.
+
+        Una solución particular es:
+        \[
+        x = -1, \quad y = 1
+        \]
+
+        Solución general:
+        \[
+        x = -1 + 3t, \quad y = 1 - 2t, \quad t \in \mathbb{Z}
+        \]

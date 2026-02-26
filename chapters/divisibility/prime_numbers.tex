@@ -1,0 +1,207 @@
+
+\section{NÚMEROS PRIMOS Y DIVISORES}
+\subsection*{Número Primo}
+% \begin{definition}[Número Primo]
+Un número $p \in \mathbb{Z}^+$ es \textbf{primo} si $p > 1$ y sus únicos divisores positivos son 1 y $p$.
+% \end{definition}
+
+\subsection*{Número Compuesto}
+% \begin{definition}[Número Compuesto]
+Un número $n \in \mathbb{Z}^+$ es \textbf{compuesto} si $n > 1$ y no es primo.
+% \end{definition}
+
+\subsection*{Determinación de número primo}
+\begin{enumerate}
+    \item Establecer el número que se quiere evaluar $N = {\anyNumber}$
+    \item Hallar la raiz cuadrada de un número $M = \sqrt{\anyNumber}$ y tomar la parte entera
+    \item Tomar todo los números primo menores e iguales que la parte entera M (ejem. $2, 3, 5, 7, \dots$)
+    \item Verificar la divisibilidad del número $N$ por estos números primos, si no es divisible por ninguno de ellos, entonces es un número primo; es decir, $N  \neq \multipleOf{2}$, $N  \neq \multipleOf{3}$, $N  \neq \multipleOf{5}$, $N  \neq \multipleOf{7}$, etc.
+\end{enumerate}
+
+\subsection*{Números primos entre sí (PESI)}
+También llamados primos relativos; se dice que dos números son PESI si tienen como único divisor común la unidad; es decir, $1$.
+
+% \begin{example}{Potencias módulo 25}
+% 16^{243} \equiv 21 \pmod{25}
+% \end{example}
+
+\begin{example}[Números PESI]
+    8 y 15 son números PESI, porque el único divisor en común que tienen en común es 1. 
+    \begin{flushleft}
+        Divisores de 8: 1, \textcolor{black!60}{2, 4, 8} \\
+        Divisores de  15: 1, \textcolor{black!60}{3, 5, 15}
+    \end{flushleft}
+\end{example}
+
+\begin{example}[Números que no son PESI]
+    8 y 12 no son números PESI, porque tienen más de un divisor en común que 1. 
+    \begin{flushleft}
+        Divisores de 8: 1, 2, 4, \textcolor{black!60}{8} \\
+        Divisores de  12: 1, 2, \textcolor{black!60}{3}, 4, \textcolor{black!60}{6, 12}
+    \end{flushleft}
+    Divisores en común: 1, 2, 4; por lo tanto, 8 y 12 no son PESI.
+\end{example}
+
+\subsection*{Teorema Fundamental de la Aritmética}
+
+También llamado descomposición canónica; se refiere a que todo número $N > 1$ puede expresarse o descomponerse como un producto de sus factores primos; es decir:\\
+Todo entero $n > 1$ puede expresarse de manera única (sin importar el orden) como producto de números primos:
+
+\begin{equation}
+    N = p_1^{\alpha_1} \multipliedBy p_2^{\alpha_2} \multipliedBy \ldots \multipliedBy p_k^{\alpha_k}
+    \label{eqn::teoremaFundamentalAritmeric}
+\end{equation}
+donde: $p_1$, $p_2$, $\cdots$, $p_k$ son primos; $\alpha_i \in \mathbb{N}$ y  $\alpha_i \geq 1$.
+
+
+\begin{example}[Descomposición de números en sus factores primos]
+    el número 360 puede descomponerse de la siguiente manera: 
+    \begin{flushleft}
+    $360 = 2^3 \multipliedBy 3^2 \multipliedBy 5$
+    \end{flushleft}
+    Entonces, en base a la ecuación (\ref{eqn::teoremaFundamentalAritmeric}) podemos decir que: $p_1=2$, $p_2=3$ y $p_3=5$ son sus factores primos; además, $\alpha_1=3$, $\alpha_2=2$, $\alpha_3=1$
+\end{example}
+
+%%%%%%%%%%%%
+\subsection{Criba de Eratóstenes}
+
+\begin{definition}[Criba de Eratóstenes]
+Es un algoritmo antiguo (240 a.C.) para encontrar todos los números primos menores o iguales a un número dado $n$. Fue creada por el matemático griego Eratóstenes de Cirene.
+\end{definition}
+
+\begin{tcolorbox}[colback=blue!5!white,colframe=blue!75!black,title=Idea Central]
+El algoritmo funciona eliminando sistemáticamente todos los \textbf{múltiplos} de cada número primo, lo cual está directamente basado en el concepto de \textbf{divisibilidad}.
+\end{tcolorbox}
+
+\subsubsection*{Algoritmo de la Criba}
+
+\begin{tcolorbox}[colback=green!5!white,colframe=green!75!black,title=Pasos del Algoritmo]
+Para encontrar todos los primos hasta $n$:
+
+\begin{enumerate}
+    \item Crear una lista de números del 2 al $n$
+    \item Comenzar con $p = 2$ (el primer primo)
+    \item Marcar todos los múltiplos de $p$ mayores que $p$ (es decir, $2p, 3p, 4p, \ldots$)
+    \item Encontrar el siguiente número no marcado mayor que $p$. Este es el siguiente primo.
+    \item Repetir los pasos 3 y 4 hasta que $p^2 > n$
+    \item Los números no marcados son todos primos
+\end{enumerate}
+\end{tcolorbox}
+
+\vspace{0.5cm}
+
+\textbf{Tabla de la criba de Eratóstenes (1-100):}
+\begin{center}
+\begin{tabularx}{\textwidth}{|Y|Y|Y|Y|Y|Y|Y|Y|Y|Y|}
+\hline
+\rowcolor{white}
+\textbf{1} & \cellcolor{yellow!60}\textbf{2} & \cellcolor{yellow!60}\textbf{3} & \cellcolor{gray!50}4 & \cellcolor{yellow!60}\textbf{5} & \cellcolor{gray!50}6 & \cellcolor{yellow!60}\textbf{7} & \cellcolor{gray!50}8 & \cellcolor{gray!50}9 & \cellcolor{gray!50}10 \\
+\hline
+\cellcolor{yellow!60}\textbf{11} & \cellcolor{gray!50}12 & \cellcolor{yellow!60}\textbf{13} & \cellcolor{gray!50}14 & \cellcolor{gray!50}15 & \cellcolor{gray!50}16 & \cellcolor{yellow!60}\textbf{17} & \cellcolor{gray!50}18 & \cellcolor{yellow!60}\textbf{19} & \cellcolor{gray!50}20 \\
+\hline
+\cellcolor{gray!50}21 & \cellcolor{gray!50}22 & \cellcolor{yellow!60}\textbf{23} & \cellcolor{gray!50}24 & \cellcolor{gray!50}25 & \cellcolor{gray!50}26 & \cellcolor{gray!50}27 & \cellcolor{gray!50}28 & \cellcolor{yellow!60}\textbf{29} & \cellcolor{gray!50}30 \\
+\hline
+\cellcolor{yellow!60}\textbf{31} & \cellcolor{gray!50}32 & \cellcolor{gray!50}33 & \cellcolor{gray!50}34 & \cellcolor{gray!50}35 & \cellcolor{gray!50}36 & \cellcolor{yellow!60}\textbf{37} & \cellcolor{gray!50}38 & \cellcolor{gray!50}39 & \cellcolor{gray!50}40 \\
+\hline
+\cellcolor{yellow!60}\textbf{41} & \cellcolor{gray!50}42 & \cellcolor{yellow!60}\textbf{43} & \cellcolor{gray!50}44 & \cellcolor{gray!50}45 & \cellcolor{gray!50}46 & \cellcolor{yellow!60}\textbf{47} & \cellcolor{gray!50}48 & \cellcolor{gray!50}49 & \cellcolor{gray!50}50 \\
+\hline
+\cellcolor{gray!50}51 & \cellcolor{gray!50}52 & \cellcolor{yellow!60}\textbf{53} & \cellcolor{gray!50}54 & \cellcolor{gray!50}55 & \cellcolor{gray!50}56 & \cellcolor{gray!50}57 & \cellcolor{gray!50}58 & \cellcolor{yellow!60}\textbf{59} & \cellcolor{gray!50}60 \\
+\hline
+\cellcolor{yellow!60}\textbf{61} & \cellcolor{gray!50}62 & \cellcolor{gray!50}63 & \cellcolor{gray!50}64 & \cellcolor{gray!50}65 & \cellcolor{gray!50}66 & \cellcolor{yellow!60}\textbf{67} & \cellcolor{gray!50}68 & \cellcolor{gray!50}69 & \cellcolor{gray!50}70 \\
+\hline
+\cellcolor{yellow!60}\textbf{71} & \cellcolor{gray!50}72 & \cellcolor{yellow!60}\textbf{73} & \cellcolor{gray!50}74 & \cellcolor{gray!50}75 & \cellcolor{gray!50}76 & \cellcolor{gray!50}77 & \cellcolor{gray!50}78 & \cellcolor{yellow!60}\textbf{79} & \cellcolor{gray!50}80 \\
+\hline
+\cellcolor{gray!50}81 & \cellcolor{gray!50}82 & \cellcolor{yellow!60}\textbf{83} & \cellcolor{gray!50}84 & \cellcolor{gray!50}85 & \cellcolor{gray!50}86 & \cellcolor{gray!50}87 & \cellcolor{gray!50}88 & \cellcolor{yellow!60}\textbf{89} & \cellcolor{gray!50}90 \\
+\hline
+\cellcolor{gray!50}91 & \cellcolor{gray!50}92 & \cellcolor{gray!50}93 & \cellcolor{gray!50}94 & \cellcolor{gray!50}95 & \cellcolor{gray!50}96 & \cellcolor{yellow!60}\textbf{97} & \cellcolor{gray!50}98 & \cellcolor{gray!50}99 & \cellcolor{gray!50}100 \\
+\hline
+\end{tabularx}
+\end{center}
+
+
+\vspace{0.3cm}
+\textbf{Leyenda:}
+\begin{itemize}
+    \item \colorbox{yellow!60}{Amarillo}: Números primos
+    \item \colorbox{gray!50}{Gris}: Números compuestos (eliminados por la criba)
+    \item \colorbox{white}{Blanco}: 1 (ni primo ni compuesto)
+\end{itemize}
+
+
+
+\section*{DIVISORES}
+
+\subsubsection*{Cantidad de Divisores}
+Si $N = p_1^{\alpha_1} p_2^{\alpha_2} \cdots p_k^{\alpha_k}$, entonces el número de divisores positivos de $N$ se calcula a partir de:
+\begin{formulaNumbered}{}
+    \tau(\numberRepr) = (\alpha_1 + 1)(\alpha_2 + 1) \cdots (\alpha_k + 1)
+\end{formulaNumbered}
+
+\subsubsection*{Suma de Divisores}{}
+La suma de todos los divisores positivos de $\numberRepr$ es:
+\begin{formulaNumbered}{}
+    \sigma(\numberRepr) = \left(\frac{p_1^{\alpha_1+1}-1}{p_1-1}\right)\left(\frac{p_2^{\alpha_2+1}-1}{p_2-1}\right) \cdots \left(\frac{p_k^{\alpha_k+1}-1}{p_k-1}\right)
+\end{formulaNumbered}
+
+
+\subsubsection*{Producto de divisores}
+
+El producto de divisores para $\numberRepr = \anyNumber$ es:
+
+\begin{formulaNumbered}{}
+    \pi(\numberRepr) = {\numberRepr}^{\frac{\tau(\numberRepr)}{2}},
+\end{formulaNumbered}
+
+
+donde \(\tau(\numberRepr)\) es el número de divisores de \(\numberRepr\):
+
+\[
+\tau(\numberRepr) = (\alpha_1 + 1)(\alpha_2 + 1)\cdots(\alpha_k + 1).
+\]
+
+
+
+---
+
+\subsubsection*{Suma de las inversas de los divisores}
+
+La suma de las inversas de todos los divisores de $\numberRepr$, se puede expresar en términos de sus primos como:
+
+\begin{formulaNumbered}{}
+    \beta(\numberRepr) =\frac{\tau(\numberRepr)}{N}
+\end{formulaNumbered}
+
+donde la suma de divisores se representa por $\tau(\numberRepr)$:
+\[
+    \tau(\numberRepr) = (\alpha_1 + 1)(\alpha_2 + 1) \cdots (\alpha_k + 1)
+\]
+
+
+\subsubsection*{Cantidad de formas de descomponer \(n\) en producto de dos factores}
+
+Si queremos contar el número de formas de escribir
+
+\[
+\numberRepr = d \cdot \frac{\numberRepr}{d},
+\]
+
+considerando \(d \le \frac{\numberRepr}{d}\) (para evitar repeticiones), entonces:
+
+\[
+\#\{\text{descomposiciones de } \numberRepr \text{ en dos factores}\} 
+= \left\lceil \frac{\tau(\numberRepr)}{2} \right\rceil,
+\]
+
+donde \(\tau(\numberRepr)\) es nuevamente el número de divisores de $\numberRepr$.
+
+% \textbf{Interpretación:} Cada divisor \(d\) de \(n\) genera una pareja \((d, n/d)\). Como los pares se repiten si intercambiamos los factores, tomamos la mitad (o la mitad más uno si \(n\) es un cuadrado perfecto).
+
+
+% \subsubsection{Cantidad de números PESI}
+% También llamado la fórmula o función de Euler e indica cuántos números PESI con $\numberRepr$  y menores que 
+
+
+
+
+
+
